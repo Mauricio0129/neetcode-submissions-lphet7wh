@@ -1,0 +1,14 @@
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        collection = sorted(zip(position, speed), reverse=True)
+
+        fleet_count = 0
+        last_fleet_time = float("-inf")
+        
+        for car in collection:
+            time = (target - car[0]) / car[1]
+            if time > last_fleet_time:
+                fleet_count += 1
+                last_fleet_time = time
+        
+        return fleet_count
